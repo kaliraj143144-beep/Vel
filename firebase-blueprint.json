@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "ShopConfig": {
+      "title": "ShopConfig",
+      "description": "VEL XEROX live shop identity, UPI handle, and editable pricing rate card in paise.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string", "description": "Business name (VEL XEROX)" },
+        "ownerName": { "type": "string", "description": "Shop owner name (KALIRAJ)" },
+        "contactPhone": { "type": "string", "description": "Shop contact mobile number" },
+        "whatsappNumber": { "type": "string", "description": "WhatsApp number with country code" },
+        "shopLocation": { "type": "string", "description": "Business location in Tamil Nadu" },
+        "upiId": { "type": "string", "description": "Merchant public UPI VPA configured by owner" },
+        "bwSingleA4Paise": { "type": "integer", "description": "B&W single-sided A4 rate per page in paise" },
+        "bwDoubleA4Paise": { "type": "integer", "description": "B&W double-sided A4 rate per page in paise" },
+        "colorSingleA4Paise": { "type": "integer", "description": "Color single-sided A4 rate per page in paise" },
+        "colorDoubleA4Paise": { "type": "integer", "description": "Color double-sided A4 rate per page in paise" },
+        "a3MultiplierPercent": { "type": "integer", "description": "A3 paper size multiplier percentage" },
+        "legalMultiplierPercent": { "type": "integer", "description": "Legal paper size multiplier percentage" },
+        "a5MultiplierPercent": { "type": "integer", "description": "A5 paper size multiplier percentage" },
+        "bondMultiplierPercent": { "type": "integer", "description": "Bond/Photo paper multiplier percentage" },
+        "stapleFeePaise": { "type": "integer", "description": "Stapling fee per copy in paise" },
+        "spiralFeePaise": { "type": "integer", "description": "Spiral binding fee per copy in paise" },
+        "softBindFeePaise": { "type": "integer", "description": "Soft/Thermal binding fee per copy in paise" },
+        "hardBindFeePaise": { "type": "integer", "description": "Hardcover binding fee per copy in paise" },
+        "laminationPerPagePaise": { "type": "integer", "description": "Lamination fee per sheet in paise" },
+        "deliveryFeePaise": { "type": "integer", "description": "Tamil Nadu courier delivery charge in paise" },
+        "freeDeliveryMinPaise": { "type": "integer", "description": "Minimum subtotal in paise for free delivery" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "shopName",
+        "ownerName",
+        "contactPhone",
+        "whatsappNumber",
+        "shopLocation",
+        "upiId",
+        "bwSingleA4Paise",
+        "bwDoubleA4Paise",
+        "colorSingleA4Paise",
+        "colorDoubleA4Paise",
+        "a3MultiplierPercent",
+        "legalMultiplierPercent",
+        "a5MultiplierPercent",
+        "bondMultiplierPercent",
+        "stapleFeePaise",
+        "spiralFeePaise",
+        "softBindFeePaise",
+        "hardBindFeePaise",
+        "laminationPerPagePaise",
+        "deliveryFeePaise",
+        "freeDeliveryMinPaise",
+        "updatedAt"
+      ]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Private customer delivery details saved for fast repeat ordering across Tamil Nadu.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated Firebase Auth UID" },
+        "fullName": { "type": "string", "description": "Customer full name" },
+        "mobileNumber": { "type": "string", "description": "10-digit Indian mobile number" },
+        "deliveryAddress": { "type": "string", "description": "Door number, street, locality, landmark" },
+        "district": { "type": "string", "description": "Tamil Nadu district name" },
+        "pinCode": { "type": "string", "description": "6-digit Tamil Nadu PIN code (600001-649999)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "mobileNumber",
+        "deliveryAddress",
+        "district",
+        "pinCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrintOrder": {
+      "title": "PrintOrder",
+      "description": "Online Xerox and document printing order with specifications, calculated INR pricing, UPI/COD status, and Tamil Nadu delivery tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Ordering customer Firebase Auth UID" },
+        "orderCode": { "type": "string", "description": "Human-readable Vel Xerox order tracking ID" },
+        "customerName": { "type": "string", "description": "Recipient name" },
+        "customerPhone": { "type": "string", "description": "Recipient 10-digit mobile number" },
+        "deliveryAddress": { "type": "string", "description": "Full Tamil Nadu delivery address" },
+        "district": { "type": "string", "description": "Tamil Nadu district" },
+        "pinCode": { "type": "string", "description": "6-digit Tamil Nadu PIN code" },
+        "fileName": { "type": "string", "description": "Selected document file name" },
+        "fileMimeType": { "type": "string", "description": "Validated MIME type (PDF, JPG, PNG, DOC, DOCX)" },
+        "fileSizeBytes": { "type": "integer", "description": "Document size in bytes" },
+        "fileSha256": { "type": "string", "description": "Document integrity SHA-256 hex digest" },
+        "totalPagesInDoc": { "type": "integer", "description": "Total pages detected or confirmed in document" },
+        "pageRangeSpec": { "type": "string", "description": "ALL or custom page range specification" },
+        "effectivePages": { "type": "integer", "description": "Computed billable pages per copy" },
+        "colorMode": { "type": "string", "enum": ["BW", "COLOR"] },
+        "printSide": { "type": "string", "enum": ["SINGLE", "DOUBLE"] },
+        "paperSize": { "type": "string", "enum": ["A4", "A3", "LEGAL", "A5", "BOND"] },
+        "copies": { "type": "integer", "description": "Number of copies" },
+        "bindingOption": { "type": "string", "enum": ["NONE", "STAPLE", "SPIRAL", "SOFT_BIND", "HARD_BIND"] },
+        "laminated": { "type": "boolean", "description": "Whether lamination finishing is selected" },
+        "specialNotes": { "type": "string", "description": "Optional customer instructions" },
+        "printCostPaise": { "type": "integer", "description": "Printing subtotal in paise" },
+        "finishingCostPaise": { "type": "integer", "description": "Binding and lamination cost in paise" },
+        "deliveryCostPaise": { "type": "integer", "description": "Courier delivery fee in paise" },
+        "totalAmountPaise": { "type": "integer", "description": "Total payable amount in paise" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "COD"] },
+        "paymentStatus": { "type": "string", "enum": ["PAY_ON_DELIVERY", "UPI_PENDING_VERIFICATION", "VERIFIED", "FAILED"] },
+        "upiTransactionRef": { "type": "string", "description": "Customer-submitted 12-digit UPI UTR reference" },
+        "orderStatus": { "type": "string", "enum": ["PLACED", "PRINTING", "READY", "DISPATCHED", "DELIVERED", "CANCELLED"] },
+        "courierName": { "type": "string", "description": "Assigned courier partner name" },
+        "trackingNumber": { "type": "string", "description": "Courier tracking AWB number" },
+        "ownerNote": { "type": "string", "description": "Status update note from Vel Xerox owner" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "orderCode",
+        "customerName",
+        "customerPhone",
+        "deliveryAddress",
+        "district",
+        "pinCode",
+        "fileName",
+        "fileMimeType",
+        "fileSizeBytes",
+        "fileSha256",
+        "totalPagesInDoc",
+        "pageRangeSpec",
+        "effectivePages",
+        "colorMode",
+        "printSide",
+        "paperSize",
+        "copies",
+        "bindingOption",
+        "laminated",
+        "specialNotes",
+        "printCostPaise",
+        "finishingCostPaise",
+        "deliveryCostPaise",
+        "totalAmountPaise",
+        "paymentMethod",
+        "paymentStatus",
+        "upiTransactionRef",
+        "orderStatus",
+        "courierName",
+        "trackingNumber",
+        "ownerNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server-managed shop administrator registry document.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["OWNER"] }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/shop_config/{configId}": {
+      "schema": { "$ref": "#/entities/ShopConfig" },
+      "description": "Shop profile, UPI handle, and editable printing rate card."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CustomerProfile" },
+      "description": "Private customer delivery address profile isolated per user."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/PrintOrder" },
+      "description": "Customer print orders accessible by the owning customer and Vel Xerox owner."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Read-only admin membership marker managed in Firebase Console."
+    }
+  }
+}

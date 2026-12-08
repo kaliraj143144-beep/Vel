@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Safe-zone centered (within 66dp inner circle: 21..87) crisp white document + VX monogram -->
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M35,24 L65,24 L74,33 L74,36 L35,36 Z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M27,31 L69,31 L81,43 L81,81 Q81,85 77,85 L31,85 Q27,85 27,81 Z" />
+
+    <path
+        android:fillColor="#BFDBFE"
+        android:pathData="M69,31 L81,43 L72,43 Q69,43 69,40 Z" />
+
+    <!-- Bold 'V' -->
+    <path
+        android:fillColor="#0B4FD6"
+        android:pathData="M33,47 L40,47 L46.5,66.5 L53,47 L60,47 L50,75 L43,75 Z" />
+
+    <!-- Bold 'X' -->
+    <path
+        android:fillColor="#06245E"
+        android:pathData="M59,52 L65.5,52 L69.5,58.5 L73.5,52 L79.5,52 L72.5,62.5 L80,75 L73.5,75 L69.5,67.5 L65.5,75 L59,75 L66.5,62.5 Z" />
+
+    <!-- CMYK Registration Dots/Bars -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M33,78.5 L53,78.5 L53,81.5 L33,81.5 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M56,78.5 L66,78.5 L66,81.5 L56,81.5 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M69,78.5 L75,78.5 L75,81.5 L69,81.5 Z" />
+</vector>

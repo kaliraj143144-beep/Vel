@@ -1,0 +1,248 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL PRIMITIVE HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwnerEmailAdmin() {
+      return isSignedIn() &&
+        'email' in request.auth.token &&
+        'email_verified' in request.auth.token &&
+        request.auth.token.email == 'kaliraj143144@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isOwnerEmailAdmin() ||
+        (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // --- VALIDATION BLUEPRINTS ---
+
+    function isValidShopConfig(data) {
+      return data.keys().hasAll([
+        'shopName', 'ownerName', 'contactPhone', 'whatsappNumber', 'shopLocation', 'upiId',
+        'bwSingleA4Paise', 'bwDoubleA4Paise', 'colorSingleA4Paise', 'colorDoubleA4Paise',
+        'a3MultiplierPercent', 'legalMultiplierPercent', 'a5MultiplierPercent', 'bondMultiplierPercent',
+        'stapleFeePaise', 'spiralFeePaise', 'softBindFeePaise', 'hardBindFeePaise',
+        'laminationPerPagePaise', 'deliveryFeePaise', 'freeDeliveryMinPaise', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'shopName', 'ownerName', 'contactPhone', 'whatsappNumber', 'shopLocation', 'upiId',
+        'bwSingleA4Paise', 'bwDoubleA4Paise', 'colorSingleA4Paise', 'colorDoubleA4Paise',
+        'a3MultiplierPercent', 'legalMultiplierPercent', 'a5MultiplierPercent', 'bondMultiplierPercent',
+        'stapleFeePaise', 'spiralFeePaise', 'softBindFeePaise', 'hardBindFeePaise',
+        'laminationPerPagePaise', 'deliveryFeePaise', 'freeDeliveryMinPaise', 'updatedAt'
+      ]) &&
+      data.shopName is string && data.shopName.size() >= 2 && data.shopName.size() <= 80 &&
+      data.ownerName is string && data.ownerName.size() >= 2 && data.ownerName.size() <= 80 &&
+      data.contactPhone is string && data.contactPhone.size() >= 10 && data.contactPhone.size() <= 20 &&
+      data.whatsappNumber is string && data.whatsappNumber.size() >= 10 && data.whatsappNumber.size() <= 20 &&
+      data.shopLocation is string && data.shopLocation.size() >= 2 && data.shopLocation.size() <= 160 &&
+      data.upiId is string && data.upiId.size() <= 100 &&
+      data.bwSingleA4Paise is int && data.bwSingleA4Paise >= 50 && data.bwSingleA4Paise <= 50000 &&
+      data.bwDoubleA4Paise is int && data.bwDoubleA4Paise >= 50 && data.bwDoubleA4Paise <= 50000 &&
+      data.colorSingleA4Paise is int && data.colorSingleA4Paise >= 100 && data.colorSingleA4Paise <= 100000 &&
+      data.colorDoubleA4Paise is int && data.colorDoubleA4Paise >= 100 && data.colorDoubleA4Paise <= 100000 &&
+      data.a3MultiplierPercent is int && data.a3MultiplierPercent >= 100 && data.a3MultiplierPercent <= 500 &&
+      data.legalMultiplierPercent is int && data.legalMultiplierPercent >= 100 && data.legalMultiplierPercent <= 500 &&
+      data.a5MultiplierPercent is int && data.a5MultiplierPercent >= 50 && data.a5MultiplierPercent <= 300 &&
+      data.bondMultiplierPercent is int && data.bondMultiplierPercent >= 100 && data.bondMultiplierPercent <= 500 &&
+      data.stapleFeePaise is int && data.stapleFeePaise >= 0 && data.stapleFeePaise <= 50000 &&
+      data.spiralFeePaise is int && data.spiralFeePaise >= 0 && data.spiralFeePaise <= 100000 &&
+      data.softBindFeePaise is int && data.softBindFeePaise >= 0 && data.softBindFeePaise <= 200000 &&
+      data.hardBindFeePaise is int && data.hardBindFeePaise >= 0 && data.hardBindFeePaise <= 500000 &&
+      data.laminationPerPagePaise is int && data.laminationPerPagePaise >= 0 && data.laminationPerPagePaise <= 50000 &&
+      data.deliveryFeePaise is int && data.deliveryFeePaise >= 0 && data.deliveryFeePaise <= 100000 &&
+      data.freeDeliveryMinPaise is int && data.freeDeliveryMinPaise >= 0 && data.freeDeliveryMinPaise <= 1000000 &&
+      data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCustomerProfile(data, userId) {
+      return data.keys().hasAll([
+        'userId', 'fullName', 'mobileNumber', 'deliveryAddress', 'district', 'pinCode', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'userId', 'fullName', 'mobileNumber', 'deliveryAddress', 'district', 'pinCode', 'createdAt', 'updatedAt'
+      ]) &&
+      data.userId is string && data.userId == userId &&
+      data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80 &&
+      data.mobileNumber is string && data.mobileNumber.size() >= 10 && data.mobileNumber.size() <= 15 &&
+      data.deliveryAddress is string && data.deliveryAddress.size() >= 5 && data.deliveryAddress.size() <= 300 &&
+      data.district is string && data.district.size() >= 2 && data.district.size() <= 60 &&
+      data.pinCode is string && data.pinCode.size() == 6 && data.pinCode.matches('^6[0-4][0-9]{4}$') &&
+      data.createdAt is timestamp && data.createdAt <= request.time &&
+      data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'userId', 'orderCode', 'customerName', 'customerPhone', 'deliveryAddress', 'district', 'pinCode',
+        'fileName', 'fileMimeType', 'fileSizeBytes', 'fileSha256', 'totalPagesInDoc', 'pageRangeSpec',
+        'effectivePages', 'colorMode', 'printSide', 'paperSize', 'copies', 'bindingOption', 'laminated',
+        'specialNotes', 'printCostPaise', 'finishingCostPaise', 'deliveryCostPaise', 'totalAmountPaise',
+        'paymentMethod', 'paymentStatus', 'upiTransactionRef', 'orderStatus',
+        'courierName', 'trackingNumber', 'ownerNote', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'userId', 'orderCode', 'customerName', 'customerPhone', 'deliveryAddress', 'district', 'pinCode',
+        'fileName', 'fileMimeType', 'fileSizeBytes', 'fileSha256', 'totalPagesInDoc', 'pageRangeSpec',
+        'effectivePages', 'colorMode', 'printSide', 'paperSize', 'copies', 'bindingOption', 'laminated',
+        'specialNotes', 'printCostPaise', 'finishingCostPaise', 'deliveryCostPaise', 'totalAmountPaise',
+        'paymentMethod', 'paymentStatus', 'upiTransactionRef', 'orderStatus',
+        'courierName', 'trackingNumber', 'ownerNote', 'createdAt', 'updatedAt'
+      ]) &&
+      data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+      data.orderCode is string && data.orderCode.size() >= 4 && data.orderCode.size() <= 32 &&
+      data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80 &&
+      data.customerPhone is string && data.customerPhone.size() >= 10 && data.customerPhone.size() <= 15 &&
+      data.deliveryAddress is string && data.deliveryAddress.size() >= 5 && data.deliveryAddress.size() <= 300 &&
+      data.district is string && data.district.size() >= 2 && data.district.size() <= 60 &&
+      data.pinCode is string && data.pinCode.size() == 6 && data.pinCode.matches('^6[0-4][0-9]{4}$') &&
+      data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 180 &&
+      data.fileMimeType is string && data.fileMimeType.size() >= 3 && data.fileMimeType.size() <= 120 &&
+      data.fileSizeBytes is int && data.fileSizeBytes >= 1 && data.fileSizeBytes <= 52428800 &&
+      data.fileSha256 is string && data.fileSha256.size() <= 64 &&
+      data.totalPagesInDoc is int && data.totalPagesInDoc >= 1 && data.totalPagesInDoc <= 5000 &&
+      data.pageRangeSpec is string && data.pageRangeSpec.size() >= 1 && data.pageRangeSpec.size() <= 80 &&
+      data.effectivePages is int && data.effectivePages >= 1 && data.effectivePages <= 5000 &&
+      data.colorMode in ['BW', 'COLOR'] &&
+      data.printSide in ['SINGLE', 'DOUBLE'] &&
+      data.paperSize in ['A4', 'A3', 'LEGAL', 'A5', 'BOND'] &&
+      data.copies is int && data.copies >= 1 && data.copies <= 500 &&
+      data.bindingOption in ['NONE', 'STAPLE', 'SPIRAL', 'SOFT_BIND', 'HARD_BIND'] &&
+      data.laminated is bool &&
+      data.specialNotes is string && data.specialNotes.size() <= 300 &&
+      data.printCostPaise is int && data.printCostPaise >= 0 && data.printCostPaise <= 100000000 &&
+      data.finishingCostPaise is int && data.finishingCostPaise >= 0 && data.finishingCostPaise <= 100000000 &&
+      data.deliveryCostPaise is int && data.deliveryCostPaise >= 0 && data.deliveryCostPaise <= 10000000 &&
+      data.totalAmountPaise is int && data.totalAmountPaise >= 50 && data.totalAmountPaise <= 200000000 &&
+      data.paymentMethod in ['UPI', 'COD'] &&
+      data.paymentStatus in ['PAY_ON_DELIVERY', 'UPI_PENDING_VERIFICATION', 'VERIFIED', 'FAILED'] &&
+      data.upiTransactionRef is string && data.upiTransactionRef.size() <= 64 &&
+      data.orderStatus in ['PLACED', 'PRINTING', 'READY', 'DISPATCHED', 'DELIVERED', 'CANCELLED'] &&
+      data.courierName is string && data.courierName.size() <= 80 &&
+      data.trackingNumber is string && data.trackingNumber.size() <= 80 &&
+      data.ownerNote is string && data.ownerNote.size() <= 300 &&
+      data.createdAt is timestamp && data.createdAt <= request.time &&
+      data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // --- COLLECTIONS ---
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /shop_config/{configId} {
+      allow get: if isSignedIn() && isValidId(configId);
+      allow list: if false;
+      allow create, update: if isSignedIn() &&
+                               isValidId(configId) &&
+                               isValidShopConfig(incoming()) &&
+                               isAdmin();
+      allow delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidCustomerProfile(incoming(), userId);
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidCustomerProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'fullName', 'mobileNumber', 'deliveryAddress', 'district', 'pinCode', 'updatedAt'
+                       ]);
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    match /orders/{orderId} {
+      allow get: if isSignedIn() &&
+                    isValidId(orderId) &&
+                    (existing().userId == request.auth.uid || isAdmin());
+
+      allow list: if isSignedIn() &&
+                     (resource.data.userId == request.auth.uid || isOwnerEmailAdmin());
+
+      allow create: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       isValidOrder(incoming()) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().orderStatus == 'PLACED' &&
+                       incoming().courierName == '' &&
+                       incoming().trackingNumber == '' &&
+                       incoming().ownerNote == '' &&
+                       (
+                         (incoming().paymentMethod == 'COD' && incoming().paymentStatus == 'PAY_ON_DELIVERY') ||
+                         (incoming().paymentMethod == 'UPI' && incoming().paymentStatus == 'UPI_PENDING_VERIFICATION')
+                       );
+
+      allow update: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       isValidOrder(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().orderCode == existing().orderCode &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Tier 1: Shop Owner / Admin fulfillment & verification updates
+                         (
+                           isAdmin() &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'orderStatus', 'paymentStatus', 'courierName', 'trackingNumber', 'ownerNote', 'updatedAt'
+                           ])
+                         ) ||
+                         // Tier 2 Action A: Owning customer submits/updates UPI UTR reference before terminal state
+                         (
+                           existing().userId == request.auth.uid &&
+                           !(existing().orderStatus in ['DELIVERED', 'CANCELLED']) &&
+                           existing().paymentMethod == 'UPI' &&
+                           existing().paymentStatus != 'VERIFIED' &&
+                           incoming().paymentStatus == 'UPI_PENDING_VERIFICATION' &&
+                           incoming().upiTransactionRef.size() >= 6 &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'upiTransactionRef', 'paymentStatus', 'updatedAt'
+                           ])
+                         ) ||
+                         // Tier 2 Action B: Owning customer cancels their own order while still in PLACED state
+                         (
+                           existing().userId == request.auth.uid &&
+                           existing().orderStatus == 'PLACED' &&
+                           incoming().orderStatus == 'CANCELLED' &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'orderStatus', 'updatedAt'
+                           ])
+                         )
+                       );
+
+      allow delete: if false;
+    }
+  }
+}

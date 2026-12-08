@@ -1,0 +1,6 @@
+{
+  "name": "Vel Xerox",
+  "description": "Online Xerox, printing, binding, and document delivery ordering app for Tamil Nadu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

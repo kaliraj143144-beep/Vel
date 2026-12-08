@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Deep Royal Print Blue Rounded Badge -->
+    <path
+        android:fillColor="#0B4FD6"
+        android:pathData="M20,4 L88,4 Q104,4 104,20 L104,88 Q104,104 88,104 L20,104 Q4,104 4,88 L4,20 Q4,4 20,4 Z" />
+
+    <!-- Subtle Inner Border Frame -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3B82F6"
+        android:strokeWidth="1.8"
+        android:pathData="M22,10 L86,10 Q98,10 98,22 L98,86 Q98,98 86,98 L22,98 Q10,98 10,86 L10,22 Q10,10 22,10 Z" />
+
+    <!-- Stacked Paper Top Sheet Accent -->
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M34,20 L66,20 L76,30 L76,34 L34,34 Z" />
+
+    <!-- Main Crisp White Document Card -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,28 L72,28 L84,40 L84,84 Q84,88 80,88 L28,88 Q24,88 24,84 Z" />
+
+    <!-- Folded Corner Flap -->
+    <path
+        android:fillColor="#BFDBFE"
+        android:pathData="M72,28 L84,40 L75,40 Q72,40 72,37 Z" />
+
+    <!-- Bold Geometric 'V' Monogram in Royal Blue -->
+    <path
+        android:fillColor="#0B4FD6"
+        android:pathData="M31,45 L39,45 L46.5,67 L54,45 L62,45 L50.5,77 L42.5,77 Z" />
+
+    <!-- Bold Geometric 'X' Print Crossbar Accent in Deep Navy + Cyan -->
+    <path
+        android:fillColor="#06245E"
+        android:pathData="M61,51 L68,51 L72.5,58.5 L77,51 L83.5,51 L76,63 L84,77 L77,77 L72.5,68.5 L68,77 L61,77 L69,63 Z" />
+
+    <!-- CMYK Print Registration Accent Bar -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M31,81 L54,81 L54,84.5 L31,84.5 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M57,81 L68,81 L68,84.5 L57,84.5 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M71,81 L78,81 L78,84.5 L71,84.5 Z" />
+</vector>
